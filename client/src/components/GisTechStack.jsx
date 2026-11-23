@@ -84,7 +84,7 @@ export default function GisTechStack() {
         {stack.map((item) => (
           <article
             key={item.name}
-            className="group border-[0.12px] flex flex-col gap-2 py-5.5  w-auto h-auto bg-card px-4 transition-all duration-300 hover:border-primary"
+            className="group border flex flex-col gap-2 py-5.5  w-auto h-auto bg-card px-4 transition-all duration-300 hover:border-primary"
           >
             <span className="text-xs  uppercase tracking-[0.25em] text-muted-foreground">
               {item.category}

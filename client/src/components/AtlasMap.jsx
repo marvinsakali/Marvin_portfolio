@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 const COLORS = {
-  project: "#c99a2e",
-  note: "#4a8f8a",
-  guide: "#c15a3c",
+  project: "#9caf88",
+  note: "#9caf88",
+  guide: "#e8412c",
 };
 
 const toGeoJSON = (records) => ({
@@ -93,8 +93,8 @@ const AtlasMap = ({
           const applyTheme = () => {
             const isLight = document.documentElement.dataset.theme === "light";
             const colors = isLight
-              ? { background: "#eeeae0", fill: "#e2ded3", line: "#c8c1b2", stroke: "#eeeae0" }
-              : { background: "#0c1420", fill: "#131f2e", line: "#243447", stroke: "#0c1420" };
+              ? { background: "#f7f5ef", fill: "#efede6", line: "#9caf88", stroke: "#f7f5ef" }
+              : { background: "#2b2d31", fill: "#34373c", line: "#45484f", stroke: "#2b2d31" };
 
             (map.getStyle().layers || []).forEach((layer) => {
               if (layer.type === "background") {
@@ -145,7 +145,7 @@ const AtlasMap = ({
                 COLORS.note,
                 "guide",
                 COLORS.guide,
-                "#e7e4d8",
+                "#d9dadc",
               ],
 
               "circle-opacity": 0.12,
@@ -176,11 +176,11 @@ const AtlasMap = ({
                 COLORS.note,
                 "guide",
                 COLORS.guide,
-                "#e7e4d8",
+                "#d9dadc",
               ],
 
               "circle-stroke-width": 1.25,
-              "circle-stroke-color": "#0c1420",
+              "circle-stroke-color": "#2b2d31",
             },
           });
 

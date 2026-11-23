@@ -12,6 +12,7 @@ import GuidePage from "./pages/GuidePage";
 import Notes from "./pages/Notes";
 import NotePage from "./pages/NotePage";
 import Work from "./pages/Work";
+import Blogs from "./pages/Blogs";
 
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
 
         <Route path="/guides" element={<Guides/>} />
         <Route path="/guides/:slug" element={<GuidePage />} />
+        <Route path="/writing" element={<Blogs/>}/>
 
       </Route>
 

@@ -81,7 +81,7 @@ export default function StartHereSection() {
           return (
             <article
               key={service.id}
-              className="group flex flex-col w-80 h-90 rounded-xl border bg-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+              className="group flex flex-col w-80 h-90 rounded-2xl border-primary bg-background p-8 transition-all duration-300 hover:-translate-y-1  hover:shadow-xl"
             >
               <div className="flex  items-center justify-between">
                 <span className="text-sm font-medium text-muted-foreground">
@@ -93,14 +93,18 @@ export default function StartHereSection() {
 
               <h3 className="mt-8  ">{service.title}</h3>
 
-              <p className="mt-4  text-[0.82rem] leading-relaxed text-muted-foreground">
+              <p className="mt-4  text-md leading-relaxed text-muted-foreground">
                 {service.description}
               </p>
-
-              <button className="mt-auto inline-flex items-center gap-2 font-medium text-primary transition group-hover:gap-3">
-                {service.cta}
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              <div className="mt-auto inline-flex justify-between items-center px-6 py-2 rounded-3xl bg-linear-to-l from-emerald-500 to-emerald-200">
+                <button className=" font-medium  transition group-hover:gap-3 ">
+                  {service.cta}
+                  
+                </button>
+                <div className="border border-amber-50 rounded-full p-1">
+                <ArrowRight className="h-4 w-4 text-amber-50" />
+                </div>
+              </div>
             </article>
           );
         })}

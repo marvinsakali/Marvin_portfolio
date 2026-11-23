@@ -136,8 +136,9 @@ const STACK = [
         <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6">
           <div className="flex items-baseline justify-between">
             <h2 className="text-2xl">Selected work</h2>
-            <Link to="/work" className="label hover:text-foreground">
-              All on the map →
+            <Link to="/work" className="label hover:text-foreground flex gap-3 items-center">
+              All on the map
+              <ArrowRight className="w-4 h-4"/>
             </Link>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -215,10 +216,10 @@ const STACK = [
                 </p>
               )}
 
-              <div className="mt-auto pt-6">
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+              <div className="mt-auto pt-6 ">
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-primary px-6 py-2 rounded-3xl bg-linear-to-l from-emerald-500 to-emerald-200">
                   Read article
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 text-amber-50" />
                 </span>
               </div>
             </div>

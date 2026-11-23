@@ -45,11 +45,11 @@ const RecordCard = ({ record }) => {
         </time>
       </div>
 
-      <h3 className="mt-3 text-lg leading-snug text-foreground">
+      <h3 className="mt-3 text-xl leading-snug text-foreground">
         {record.title}
       </h3>
 
-      <p className="mt-2 text-[0.82rem] leading-relaxed text-muted-foreground">
+      <p className="mt-2 text-[1.1rem] leading-relaxed text-muted-foreground">
         {record.summary}
       </p>
 
