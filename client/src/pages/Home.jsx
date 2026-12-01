@@ -62,7 +62,7 @@ const STACK = [
       {/* Hero */}
       <section className="">
         <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-28">
-          <p className="label">
+          <p className="label text-sm">
             Fullstack developer / Geospatial systems / 1.2868° S, 36.8172° E
           </p>
           <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl">
@@ -154,7 +154,7 @@ const STACK = [
        <GisTechStack/>
        <SoftwareTechStack/>    
       {/* Stack + latest writing */}
-      <section className="border-b border-border">
+      <section className="">
   <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6">
     <div className="max-w-2xl">
       <p className="label">LATEST WRITING</p>
@@ -181,7 +181,7 @@ const STACK = [
             key={post.id}
             to={href}
             params={{ slug: post.slug }}
-            className={`group overflow-hidden border border-border transition-all duration-300 hover:border-primary hover:-translate-y-1 ${
+            className={`group overflow-hidden shadow rounded-2xl  transition-all duration-300 hover:border-primary hover:-translate-y-1 ${
               index === 0
                 ? "flex flex-col lg:row-span-2"
                 : "flex flex-col sm:flex-row"
@@ -240,11 +240,11 @@ const STACK = [
 </section>
 
       {/* Now / contact */}
-      <section>
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+      <section className="mb-16">
+        <div className="mx-auto text-white grid xl:max-w-[1400px] max-w-[900px] bg-green-600/50 grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div>
             <h2 className="label">Now</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-md">
               Working on tide and gauge data pipelines, and writing up the parts
               that were harder than they should have been. Reading about
               generalisation algorithms. Open to consulting on spatial data
@@ -256,13 +256,13 @@ const STACK = [
           </div>
           <div>
             <h2 className="label">Contact</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-xl leading-relaxed text-white">
               Plain email is best. Tell me what the data looks like and what you
               need it to answer.
             </p>
             <a
               href="mailto:hello@atlas.example"
-              className="mt-4 inline-block border-b border-primary pb-0.5 text-sm text-primary"
+              className="mt-4 inline-block border-b border-primary pb-0.5 text-sm text-white"
             >
               marvinsakali09@gmail.com
             </a>

@@ -42,11 +42,11 @@ const SiteHeader = () => {
   }, [theme]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-50 shadow bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
 
         <Link to="/" className="flex items-baseline gap-2.5">
-          <span className="font-display text-base font-semibold tracking-[0.2em]">
+          <span className="font-display text-base font-bold tracking-[0.2em]">
             ATLAS
           </span>
 
@@ -61,7 +61,7 @@ const SiteHeader = () => {
             <Link
               key={item.to}
               to={item.to}
-              className="flex items-center gap-2 px-3 py-2 text-[11px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-2 px-3 py-2 text-[16px] font-bold tracking-wider text-muted-foreground hover:text-foreground"
             >
 
               <span
@@ -78,7 +78,7 @@ const SiteHeader = () => {
           <button
             type="button"
             onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
-            className="ml-1 inline-flex size-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+            className="ml-1 inline-flex size-9 items-center cursor-pointer justify-center border border-border rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
@@ -95,19 +95,11 @@ const SiteHeader = () => {
 
 const SiteFooter = () => {
   return (
-    <footer className="mt-auto border-t border-border">
-      <div className="mx-auto max-w-[1400px] px-4 py-6 text-xs text-muted-foreground">
+    <footer className="mt-auto border-t  ">
+      <div className="mx-auto text-center  px-4 py-6  text-muted-foreground">
 
-        <span>
-          Atlas — one dataset, three kinds of record
-        </span>
-
-        <span className="ml-4">
-          EPSG:4326
-        </span>
-
-        <span className="ml-4">
-          © {new Date().getFullYear()}
+        <span className="ml-4 text-white">
+          © {new Date().getFullYear()} Marvin Sakali. All rights reserved
         </span>
 
       </div>
