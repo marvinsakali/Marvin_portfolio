@@ -43,7 +43,7 @@ const SiteHeader = () => {
 
   return (
     <header className="sticky top-0 z-50 shadow bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1300px] items-center justify-between px-4 sm:px-6">
 
         <Link to="/" className="flex items-baseline gap-2.5">
           <span className="font-display text-base font-bold tracking-[0.2em]">
@@ -61,15 +61,10 @@ const SiteHeader = () => {
             <Link
               key={item.to}
               to={item.to}
-              className="flex items-center gap-2 px-3 py-2 text-[16px] font-bold tracking-wider text-muted-foreground hover:text-foreground"
+              className="flex items-center gap-2 px-3 py-2 text-[12px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
             >
 
-              <span
-                className="size-1.5"
-                style={{
-                  background:item.color
-                }}
-              />
+            
 
               {item.label}
 
@@ -98,7 +93,7 @@ const SiteFooter = () => {
     <footer className="mt-auto border-t  ">
       <div className="mx-auto text-center  px-4 py-6  text-muted-foreground">
 
-        <span className="ml-4 text-white">
+        <span className="ml-4">
           © {new Date().getFullYear()} Marvin Sakali. All rights reserved
         </span>
 

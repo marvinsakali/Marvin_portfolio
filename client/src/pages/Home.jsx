@@ -60,31 +60,28 @@ const STACK = [
   return (
       <main>
       {/* Hero */}
-      <section className="">
-        <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-28">
+      <section className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-28">
+        <div className="max-w-3xl">
           <p className="label text-sm">
             Fullstack developer / Geospatial systems / 1.2868° S, 36.8172° E
           </p>
-          <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl">
-            I build systems that are{" "}
-            <span className="text-primary">safe and seamless</span>.
+          <h1 className="mt-6  font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-6xl">
+           Bridging the gap between 
+            <span className="text-primary"> geography and technology</span>.
           </h1>
-          <p className="mt-6 max-w-2xl text-sm md:text-lg font-medium leading-relaxed text-muted-foreground">
-            This site is one of them. Every project, note and guide below is a
-            row in a single PostGIS table. The map, the lists and the search
-            are three views of the same <span className="text-lg text-primary bg-accent-foreground font-bold "> {records.length} </span> records, not three
-            content systems drifting apart.
+          <p className="mt-6 max-w-xl text-sm md:text-lg font-medium leading-relaxed text-muted-foreground">
+            I build geospatial solutions, data pipelines, and interactive applications that turn complex spatial data into insights people can act on.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Link
               to="/work"
-              className="border rounded-xl bg-primary px-5 py-3 text-[13px] tracking-[0.16em] text-primary-foreground uppercase transition-opacity hover:opacity-85"
+              className="rounded-3xl bg-[#6f8a79] px-6 py-2 text-[14px] text-white  font-bold transition-opacity hover:opacity-85"
             >
               Open the Atlas
             </Link>
             <Link
               to="/notes"
-              className="border rounded-xl px-5 py-3 text-[13px] tracking-[0.16em] text-foreground  uppercase transition-colors hover:bg-surface"
+              className=" rounded-3xl px-5 py-3 text-[14px] text-gray-500  font-bold transition-colors hover:bg-surface"
             >
               Read field notes
             </Link>
@@ -94,7 +91,7 @@ const STACK = [
 
       {/* Tracks */}
       <section className="">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 md:grid-cols-3">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 md:grid-cols-3">
           {TRACKS.map((track, i) => {
             const meta = TYPE_META[track.key];
             return (
@@ -133,7 +130,7 @@ const STACK = [
 
       {/* Selected work */}
       <section className="">
-        <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-[1300px] px-4 py-16 sm:px-6">
           <div className="flex items-baseline justify-between">
             <h2 className="text-2xl">Selected work</h2>
             <Link to="/work" className="label hover:text-foreground flex gap-3 items-center">
@@ -155,7 +152,7 @@ const STACK = [
        <SoftwareTechStack/>    
       {/* Stack + latest writing */}
       <section className="">
-  <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6">
+  <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6">
     <div className="max-w-2xl">
       <p className="label">LATEST WRITING</p>
 
@@ -217,7 +214,7 @@ const STACK = [
               )}
 
               <div className="mt-auto pt-6 ">
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-primary px-6 py-2 rounded-3xl bg-linear-to-l from-emerald-500 to-emerald-200">
+                <span className="inline-flex items-center gap-2 text-amber-50 text-md font-semibold px-6 py-2 rounded-3xl bg-[#6f8a79]">
                   Read article
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 text-amber-50" />
                 </span>
@@ -231,9 +228,9 @@ const STACK = [
     <div className="mt-10 flex justify-center">
       <Link
         to="/writing"
-        className="rounded-full border border-border px-6 py-2 text-sm transition-colors hover:bg-card"
+        className="rounded-full font-semibold border border-border px-6 py-2 text-md transition-colors hover:bg-card"
       >
-        View all writing
+        View all writings
       </Link>
     </div>
   </div>
@@ -241,9 +238,9 @@ const STACK = [
 
       {/* Now / contact */}
       <section className="mb-16">
-        <div className="mx-auto text-white grid xl:max-w-[1400px] max-w-[900px] bg-green-600/50 grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
+        <div className="mx-auto text-white grid max-w-[1300px]  bg-[#6f8a79] grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div>
-            <h2 className="label">Now</h2>
+            <h2 className=" font-bold">Currently</h2>
             <p className="mt-4 text-md">
               Working on tide and gauge data pipelines, and writing up the parts
               that were harder than they should have been. Reading about
@@ -255,7 +252,7 @@ const STACK = [
             </p>
           </div>
           <div>
-            <h2 className="label">Contact</h2>
+            <h2 className="text-md font-bold">Contact Me</h2>
             <p className="mt-4 text-xl leading-relaxed text-white">
               Plain email is best. Tell me what the data looks like and what you
               need it to answer.

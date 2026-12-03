@@ -57,7 +57,7 @@ const services = [
 
 export default function StartHereSection() {
   return (
-    <section className="mx-auto max-w-8xl xl:max-w-[1400px] px-6 py-16">
+    <section className="mx-auto max-w-8xl xl:max-w-[1300px] px-6 py-16">
       <div className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground">
           START HERE
@@ -96,8 +96,8 @@ export default function StartHereSection() {
               <p className="mt-4  text-md leading-relaxed text-muted-foreground">
                 {service.description}
               </p>
-              <div className="mt-auto inline-flex justify-between items-center px-6 py-2 rounded-3xl bg-linear-to-l from-emerald-500 to-emerald-200">
-                <button className=" font-medium  transition group-hover:gap-3 ">
+              <div className="mt-auto inline-flex justify-between items-center px-6 py-2 rounded-3xl bg-[#6f8a79]">
+                <button className=" font-medium text-md transition group-hover:gap-3 ">
                   {service.cta}
                   
                 </button>
