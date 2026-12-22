@@ -1,0 +1,37 @@
+.atlas { display: grid; grid-template-columns: clamp(360px, 29vw, 440px) 1fr; grid-template-rows: auto minmax(0, 1fr); height: max(600px, calc(100dvh - var(--header))); }
+.map-tools { padding: 28px 24px 16px; display: grid; gap: 19px; font-size: 13px; color: var(--muted); }
+.map-tools h1 { font-size: 38px; color: var(--ink); }
+.map-tools button, .layers, .timeline, .map-results span { display: flex; align-items: center; gap: 7px; }
+.map-tools button { font-weight: 650; color: var(--accent); }
+.layers { justify-content: space-between; flex-wrap: wrap; }
+.layers button { padding-block: 5px; color: var(--ink); }
+.layers button[aria-pressed=false] { text-decoration: line-through; color: var(--muted); }
+.layers button[aria-pressed=false] i { opacity: .25; }
+.atlas i { display: block; height: 9px; width: 9px; border-radius: 50%; }
+.timeline { gap: 14px; }
+.timeline input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.timeline span { font-variant-numeric: tabular-nums; }
+.map-results { overflow-y: auto; border-top: 1px solid var(--line); }
+.map-results button { text-align: left; width: 100%; display: block; padding: 15px 24px; border-bottom: 1px solid var(--line); }
+.map-results button:is(:hover,[aria-pressed=true]) { background: var(--wash); color: var(--accent); }
+.map-results button:focus-visible { outline-offset: -3px; }
+.map-results strong { font-size: 17px; font-weight: 600; }
+.map-results span { font-size: 13px; margin-bottom: 5px; color: var(--muted); }
+.map-results time { margin-left: auto; }
+.map-pane { position: relative; isolation: isolate; grid-area: 1 / 2 / 3; background: var(--wash); }
+.map-pane output, .map-detail { position: absolute; bottom: 28px; left: 22px; background: var(--paper); border-radius: 6px; padding: 5px 10px; font-size: 13px; }
+.map-pane output { pointer-events: none; }
+.map-detail { width: min(405px, calc(100% - 44px)); padding: 24px; box-shadow: 0 12px 40px #1232; max-height: 78%; overflow-y: auto; }
+.map-detail button { float: right; }
+.map-detail h2 { font-size: 25px; }
+.map-detail p { color: var(--muted); font-size: 14px; margin-block: 10px; }
+.map-detail p:first-of-type { margin-top: 0; color: var(--accent); }
+.map-detail .more { margin-top: 18px; }
+@media(max-width: 820px) {
+  .atlas { display: flex; flex-direction: column; height: auto; }
+  .map-tools { padding: 20px 5%; gap: 12px; }
+  .map-pane { height: max(420px,55dvh); order: 1; }
+  .map-results { order: 2; }
+  .map-detail { padding: 16px; left: 4%; width: 92%; }
+  .map-results button { padding-inline: 5%; }
+}

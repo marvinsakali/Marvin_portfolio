@@ -2,9 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/monogram.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marvin | Atlas</title>
+    <meta name="description" content="Marvin Sakali, geospatial software engineer. Explore interactive maps, data pipelines, full-stack projects and field guides." />
+    <title>Marvin Sakali | Geospatial Software Engineer</title>
+    <script>
+      try {
+        if (localStorage.getItem('atlas-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch { /* Storage is optional. */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>

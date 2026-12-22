@@ -1,279 +1,140 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { TYPE_META } from "../lib/atlas";
 
-const COLORS = {
-  project: "#9caf88",
-  note: "#9caf88",
-  guide: "#e8412c",
-};
-
-const toGeoJSON = (records) => ({
-  type: "FeatureCollection",
-  features: records.map((record) => ({
-    type: "Feature",
-    geometry: {
-      type: "Point",
-      coordinates: [record.lng, record.lat],
-    },
-    properties: {
-      slug: record.slug,
-      type: record.type,
-      title: record.title,
-    },
-  })),
-});
-
-const AtlasMap = ({
-  records,
-  selectedSlug,
-  onSelect,
-  onCursor,
-  initialView,
-  onViewChange,
-}) => {
-  const containerRef = useRef(null);
-  const mapRef = useRef(null);
-  const readyRef = useRef(false);
-
-  const handlersRef = useRef({
-    onSelect,
-    onCursor,
-    onViewChange,
-  });
-
-  handlersRef.current = {
-    onSelect,
-    onCursor,
-    onViewChange,
+function features(records) {
+  return {
+    type: "FeatureCollection",
+    features: records.map(({ lng, lat, type, slug }) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [lng, lat] },
+      properties: { type, slug },
+    })),
   };
+}
 
-  const dataRef = useRef(records);
-  dataRef.current = records;
+function palette() {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === "dark";
+  const style = getComputedStyle(root);
+  return {
+    sea: dark ? "#151a20" : "#edf3f8",
+    land: dark ? "#3b4651" : "#cdd7df",
+    line: dark ? "#687888" : "#93a5b3",
+    points: ["match", ["get", "type"],
+      ...Object.keys(TYPE_META).flatMap((key) => [key, style.getPropertyValue("--color-" + key).trim()]),
+      "#0964a6"],
+  };
+}
+
+// Natural Earth, via world-atlas 2.0.2. Local outlines keep the map independent of a tile service.
+function baseStyle() {
+  const colors = palette();
+  return {
+    version: 8,
+    sources: {
+      countries: { type: "geojson", data: import.meta.env.BASE_URL + "countries.geojson", attribution: "Natural Earth" },
+    },
+    layers: [
+      { id: "water", type: "background", paint: { "background-color": colors.sea } },
+      { id: "land", type: "fill", source: "countries", paint: { "fill-color": colors.land, "fill-outline-color": colors.line } },
+    ],
+  };
+}
+
+export default function AtlasMap({ records, selected, initialView, onSelect, onCursor, onViewChange }) {
+  const container = useRef(null);
+  const initial = useRef(initialView);
+  const restoredSelection = useRef(initialView && selected);
+  const handlers = useRef({});
+  const [map, setMap] = useState(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    handlers.current = { onSelect, onCursor, onViewChange, selected };
+  }, [onSelect, onCursor, onViewChange, selected]);
 
-    let mounted = true;
-    let createdMap = null;
-    let themeObserver = null;
-
-    // Dynamically import MapLibre (and its CSS) so the bundler doesn't process it at top-level
-    (async () => {
-      try {
-        await import("maplibre-gl/dist/maplibre-gl.css");
-        const mod = await import("maplibre-gl");
-        const maplibregl = mod.default || mod;
-
-        // Vite emits the worker as a hashed asset and includes the configured
-        // base path. Tell MapLibre to use that generated URL explicitly.
-        maplibregl.setWorkerUrl(workerUrl);
-
-        if (!mounted) return;
-
-        const map = new maplibregl.Map({
-          container: containerRef.current,
-          style: "https://demotiles.maplibre.org/style.json",
-          center: initialView?.center || [8, 30],
-          zoom: initialView?.zoom || 1.35,
-          attributionControl: {
-            compact: true,
-          },
+  useEffect(() => {
+    let cancelled = false;
+    let instance;
+    let observer;
+    async function start() {
+      const [lib] = await Promise.all([import("maplibre-gl"), import("maplibre-gl/dist/maplibre-gl.css")]);
+      if (cancelled) return;
+      lib.setWorkerUrl(workerUrl);
+      const width = container.current.clientWidth;
+      instance = new lib.Map({
+        container: container.current,
+        style: baseStyle(),
+        center: initial.current?.center ?? [12, 19],
+        zoom: initial.current?.zoom ?? Math.max(0, Math.log2(width / 510)),
+        attributionControl: { compact: true },
+      });
+      instance.addControl(new lib.NavigationControl({ showCompass: false }));
+      instance.on("load", () => {
+        const colors = palette();
+        instance.addSource("records", { type: "geojson", data: features([]) });
+        instance.addLayer({
+          id: "halo", source: "records", type: "circle",
+          paint: { "circle-radius": 14, "circle-color": colors.points, "circle-opacity": 0.2 },
         });
-
-        createdMap = map;
-        mapRef.current = map;
-
-        map.addControl(
-          new maplibregl.NavigationControl({
-            showCompass: false,
-          })
-        );
-
-        map.on("load", () => {
-          const applyTheme = () => {
-            const isLight = document.documentElement.dataset.theme === "light";
-            const colors = isLight
-              ? { background: "#f7f5ef", fill: "#efede6", line: "#9caf88", stroke: "#f7f5ef" }
-              : { background: "#2b2d31", fill: "#34373c", line: "#45484f", stroke: "#2b2d31" };
-
-            (map.getStyle().layers || []).forEach((layer) => {
-              if (layer.type === "background") {
-                map.setPaintProperty(layer.id, "background-color", colors.background);
-              } else if (layer.type === "fill") {
-                map.setPaintProperty(layer.id, "fill-color", colors.fill);
-                map.setPaintProperty(layer.id, "fill-outline-color", colors.line);
-              } else if (layer.type === "line") {
-                map.setPaintProperty(layer.id, "line-color", colors.line);
-              } else if (layer.type === "symbol") {
-                map.setLayoutProperty(layer.id, "visibility", "none");
-              }
-            });
-            if (map.getLayer("feature-points")) {
-              map.setPaintProperty("feature-points", "circle-stroke-color", colors.stroke);
-            }
-          };
-          applyTheme();
-          themeObserver = new MutationObserver(applyTheme);
-          themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-          map.addSource("features", {
-            type: "geojson",
-            data: toGeoJSON(dataRef.current),
-          });
-
-          map.addLayer({
-            id: "feature-halo",
-            type: "circle",
-            source: "features",
-            paint: {
-              "circle-radius": [
-                "interpolate",
-                ["linear"],
-                ["zoom"],
-                1,
-                10,
-                8,
-                22,
-              ],
-
-              "circle-color": [
-                "match",
-                ["get", "type"],
-                "project",
-                COLORS.project,
-                "note",
-                COLORS.note,
-                "guide",
-                COLORS.guide,
-                "#d9dadc",
-              ],
-
-              "circle-opacity": 0.12,
-            },
-          });
-
-          map.addLayer({
-            id: "feature-points",
-            type: "circle",
-            source: "features",
-            paint: {
-              "circle-radius": [
-                "interpolate",
-                ["linear"],
-                ["zoom"],
-                1,
-                4.5,
-                8,
-                8,
-              ],
-
-              "circle-color": [
-                "match",
-                ["get", "type"],
-                "project",
-                COLORS.project,
-                "note",
-                COLORS.note,
-                "guide",
-                COLORS.guide,
-                "#d9dadc",
-              ],
-
-              "circle-stroke-width": 1.25,
-              "circle-stroke-color": "#2b2d31",
-            },
-          });
-
-          readyRef.current = true;
+        instance.addLayer({
+          id: "points", source: "records", type: "circle",
+          paint: { "circle-radius": 6, "circle-color": colors.points, "circle-stroke-width": 1.5, "circle-stroke-color": colors.sea },
         });
-
-        const onClick = (e) => {
-          const slug = e.features?.[0]?.properties?.slug;
-          if (slug) handlersRef.current.onSelect(slug);
-        };
-
-        const onEnter = () => {
-          map.getCanvas().style.cursor = "pointer";
-        };
-
-        const onLeave = () => {
-          map.getCanvas().style.cursor = "";
-        };
-
-        const onMove = (e) => {
-          handlersRef.current.onCursor([e.lngLat.lng, e.lngLat.lat]);
-        };
-
-        const onOut = () => {
-          handlersRef.current.onCursor(null);
-        };
-
-        map.on("click", "feature-points", onClick);
-        map.on("mouseenter", "feature-points", onEnter);
-        map.on("mouseleave", "feature-points", onLeave);
-        map.on("mousemove", onMove);
-        map.on("mouseout", onOut);
-        map.on("moveend", () => {
-          const center = map.getCenter();
-          handlersRef.current.onViewChange?.({
-            center: [center.lng, center.lat],
-            zoom: map.getZoom(),
-          });
+        instance.on("click", "halo", (event) => {
+          // Several projects can share a location. Repeat clicks cycle through them.
+          const hits = event.features.map((feature) => feature.properties.slug);
+          const current = hits.indexOf(handlers.current.selected?.slug);
+          handlers.current.onSelect(hits[(current + 1) % hits.length]);
         });
-      } catch (err) {
-        // If MapLibre cannot be imported in the build environment, log and fail gracefully
-        // The app can still render without the map
-        // eslint-disable-next-line no-console
-        console.error("Failed to load MapLibre GL:", err);
-      }
-    })();
-
+        instance.on("mouseenter", "halo", () => { instance.getCanvas().style.cursor = "pointer"; });
+        instance.on("mouseleave", "halo", () => { instance.getCanvas().style.cursor = ""; });
+        instance.on("mousemove", (event) => handlers.current.onCursor(event.lngLat.wrap().toArray()));
+        instance.on("mouseout", () => handlers.current.onCursor(null));
+        instance.on("moveend", () => handlers.current.onViewChange({
+          center: instance.getCenter().wrap().toArray(), zoom: instance.getZoom(),
+        }));
+        observer = new MutationObserver(() => {
+          const next = palette();
+          instance.setPaintProperty("water", "background-color", next.sea);
+          instance.setPaintProperty("land", "fill-color", next.land);
+          instance.setPaintProperty("land", "fill-outline-color", next.line);
+          instance.setPaintProperty("points", "circle-stroke-color", next.sea);
+          for (const id of ["halo", "points"]) instance.setPaintProperty(id, "circle-color", next.points);
+        });
+        observer.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+        setMap(instance);
+      });
+    }
+    start().catch(() => { if (!cancelled) setFailed(true); });
     return () => {
-      mounted = false;
-      readyRef.current = false;
-      themeObserver?.disconnect();
-      if (createdMap) {
-        try {
-          createdMap.remove();
-        } catch (e) {
-          // ignore
-        }
-        mapRef.current = null;
-      }
+      cancelled = true;
+      observer?.disconnect();
+      instance?.remove();
     };
   }, []);
 
-  // Update source when records change
+  useEffect(() => { map?.getSource("records")?.setData(features(records)); }, [map, records]);
+
   useEffect(() => {
-    const map = mapRef.current;
     if (!map) return;
-    const apply = () => {
-      const source = map.getSource("features");
-      if (source) {
-        source.setData(toGeoJSON(records));
-      }
-    };
-    if (readyRef.current) {
-      apply();
-    } else {
-      map.once("idle", apply);
-    }
-  }, [records]);
-
-  // Fly to selected record
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !selectedSlug) return;
-    const record = records.find((r) => r.slug === selectedSlug);
-    if (!record) return;
+    const restored = restoredSelection.current;
+    restoredSelection.current = null;
+    if (!selected || restored === selected) return;
     map.easeTo({
-      center: [record.lng, record.lat],
+      center: [selected.lng, selected.lat],
       zoom: Math.max(map.getZoom(), 4),
-      duration: 900,
+      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750,
     });
-  }, [selectedSlug, records]);
+  }, [map, selected]);
 
-  return <div ref={containerRef} className="size-full" />;
-};
-
-export default AtlasMap;
+  return (
+    <>
+      <div ref={container} className="size-full" />
+      {!map && <p className="absolute inset-x-6 top-12 text-center" role="status">
+        {failed ? "Map unavailable. Select a record from the list to explore it." : "Loading map…"}
+      </p>}
+    </>
+  );
+}

@@ -1,80 +1,59 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { formatCoords, formatDate, TYPE_META } from '../lib/atlas';
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, Search } from "lucide-react";
+import { projects, writing } from "../lib/portfolio";
+import { RecordCard } from "./RecordCard";
 
+const projectFilters = [["", "All"], ["Geospatial", "Geospatial"], ["Software Engineering", "Software engineering"]];
+const writingFilters = [["", "All"], ["note", "Field notes"], ["guide", "Field guides"]];
 
-const RecordList = ({ kind, title, intro, records }) => {
-    const meta = TYPE_META[kind];
-   const getLink = (record) => {
-  switch (kind) {
-    case "guide":
-      return `/guides/${record.slug}`;
-    case "note":
-      return `/notes/${record.slug}`;
-    default:
-      return "/work";
+export default function RecordList({ projectsOnly = false }) {
+  const [params, setParams] = useSearchParams();
+  const filters = projectsOnly ? projectFilters : writingFilters;
+  const filter = filters.find(([key]) => key === params.get("type"))?.[0] || "";
+  const query = params.get("q") || "";
+  const visible = (projectsOnly ? projects : writing).filter((item) => {
+    if (filter && filter !== (projectsOnly ? item.domain : item.type)) return false;
+    return [item.title, item.summary, item.category, ...item.tags, ...item.stack]
+      .join(" ").toLowerCase().includes(query.toLowerCase().trim());
+  });
+
+  function setField(field, value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(field, value);
+    else next.delete(field);
+    setParams(next, { replace: true });
   }
-};
+
   return (
-    <main className="flex-1">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
-        <header className="border-b border-border py-14 sm:py-20">
-          <span
-            className="text-[10px] tracking-[0.16em] uppercase"
-            style={{ color: meta.color }}
-          >
-            {String(records.length).padStart(2, "0")} records
-          </span>
-          <h1 className="mt-4 font-display text-4xl font-semibold sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            {intro}
-          </p>
-        </header>
-
-        <ul className="divide-y divide-border">
-          {records.map((r) => (
-            <li key={r.id}>
-              <Link
-                to={getLink(r)}
-                
-                className="group grid grid-cols-1 gap-3 py-7 transition-colors hover:bg-card/50 sm:grid-cols-[130px_1fr] sm:gap-8"
-              >
-                <div className="flex flex-row items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
-                  <span className="label">{formatDate(r.date)}</span>
-                  <span className="label normal-case opacity-70">
-                    {formatCoords(r.lng, r.lat)}
-                  </span>
-                </div>
-                <div className="max-w-3xl">
-                  <h2 className="text-xl leading-snug text-foreground transition-colors group-hover:text-primary">
-                    {r.title}
-                  </h2>
-                  <p className="mt-2 text-[0.85rem] leading-relaxed text-muted-foreground">
-                    {r.summary}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
-                    {r.tags.map((t) => (
-                      <span key={t} className="label text-[10px]">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="py-12">
-          <Link to="/work" className="label hover:text-foreground">
-            See these as pins on the Atlas →
-          </Link>
+    <section className="wrap page">
+      <div className="section-bar">
+        <div>
+          <h1>{projectsOnly ? "Projects" : "Writing"}</h1>
+          <p className="lead">{projectsOnly
+            ? "Spatial data pipelines, interactive maps and full-stack applications."
+            : "Field notes and practical guides on building geospatial software."}</p>
         </div>
+        <Link className="more" to={projectsOnly ? "/work?type=project" : "/work?type=note,guide"}>Explore the Atlas <ArrowUpRight size={18} /></Link>
       </div>
-    </main>
-  )
+      <div className="filters">
+        <div className="tabs" role="group" aria-label="Filter by category">
+          {filters.map(([key, label]) => (
+            <button key={key} aria-pressed={filter === key} onClick={() => setField("type", key)}>{label}</button>
+          ))}
+        </div>
+        <label className="search">
+          <Search size={18} />
+          <input type="search" aria-label="Search by title, tag or tool" value={query} placeholder={projectsOnly ? "Search projects" : "Search writing"}
+            onChange={(event) => setField("q", event.target.value)} />
+        </label>
+      </div>
+      <div className={projectsOnly ? "cards projects" : "cards"}>
+        {visible.map((item) => <RecordCard key={item.id} record={item} />)}
+      </div>
+      {!visible.length && <div className="empty" role="status">
+        <p>No matches for these filters.</p>
+        <button className="more" onClick={() => setParams({})}>Clear filters</button>
+      </div>}
+    </section>
+  );
 }
-
-export default RecordList

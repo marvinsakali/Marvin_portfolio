@@ -1,43 +1,29 @@
-import {
-  Routes,
-  Route
-} from "react-router-dom";
-
-
-
-import Home from "./pages/Home";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./pages/Layout";
-import Guides from "./pages/Guides";
-import GuidePage from "./pages/GuidePage";
-import Notes from "./pages/Notes";
-import NotePage from "./pages/NotePage";
+import Home from "./pages/Home";
+import About from "./pages/About";
 import Work from "./pages/Work";
-import Blogs from "./pages/Blogs";
+import RecordList from "./components/RecordList";
+import ArticlePage from "./components/ArticlePage";
+import ProjectPage from "./pages/ProjectPage";
+import NotFound from "./components/NotFound";
 
-
-const App = () => {
-
+export default function App() {
   return (
     <Routes>
-
       <Route element={<Layout />}>
-
-        <Route path="/" element={<Home />}/>
-
-        <Route path="/work" element={<Work/>} />
-
-        <Route path="/notes" element={<Notes/>}/>
-        <Route path="/notes/:slug" element={<NotePage />} />
-
-        <Route path="/guides" element={<Guides/>} />
-        <Route path="/guides/:slug" element={<GuidePage />} />
-        <Route path="/writing" element={<Blogs/>}/>
-
+        <Route index element={<Home />} />
+        <Route path="projects" element={<RecordList projectsOnly />} />
+        <Route path="projects/:slug" element={<ProjectPage />} />
+        <Route path="work" element={<Work />} />
+        <Route path="writing" element={<RecordList />} />
+        <Route path="guides" element={<Navigate to="/writing?type=guide" replace />} />
+        <Route path="notes" element={<Navigate to="/writing?type=note" replace />} />
+        <Route path="guides/:slug" element={<ArticlePage type="guide" />} />
+        <Route path="notes/:slug" element={<ArticlePage type="note" />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
-
     </Routes>
   );
-};
-
-
-export default App;
+}

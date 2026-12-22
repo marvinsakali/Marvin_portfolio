@@ -1,9 +1,9 @@
 export const TYPE_META = {
   project: {
     label: "Project",
-    plural: "Atlas",
+    plural: "Projects",
     color: "var(--color-project)",
-    route: "/work",
+    route: "/projects",
   },
   note: {
     label: "Field Note",

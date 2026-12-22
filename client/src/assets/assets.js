@@ -1,6 +1,6 @@
-import world_img from "./world.jpg"
-import coding_img from "./coding.jpg"
-import gist_img from "./gist_index.jpg"
+import world_img from "./world.webp"
+import coding_img from "./coding.webp"
+import gist_img from "./gist_index.webp"
 
 export const assests = {
     world_img,

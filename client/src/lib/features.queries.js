@@ -1,8 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { assests } from "../assets/assets";
 
-// Sample data
-export const sampleFeatures = [
+// Draft records stay in the catalog, never in public queries.
+const catalog = [
   // =========================
   // GEOSPATIAL PROJECTS
   // =========================
@@ -19,13 +19,14 @@ export const sampleFeatures = [
     date: "2025-03-27",
     tags: ["remote sensing", "satellite", "raster"],
     stack: ["Python", "GDAL", "GeoPandas", "PostGIS"],
-    link: "https://github.com/",
+    link: null,
     lng: 149.13,
     lat: -35.2809,
   },
 
   {
     id: "p-fieldkit",
+    draft: true,
     type: "project",
     domain: "Geospatial",
     title: "FieldKit",
@@ -36,13 +37,14 @@ export const sampleFeatures = [
     date: "2024-12-11",
     tags: ["survey", "offline", "mobile"],
     stack: ["React", "IndexedDB", "Postgres", "Turf.js"],
-    link: "https://github.com/",
+    link: null,
     lng: -149.4937,
     lat: 64.2008,
   },
 
   {
     id: "p-gauge",
+    draft: true,
     type: "project",
     domain: "Geospatial",
     title: "Gauge Network",
@@ -53,7 +55,7 @@ export const sampleFeatures = [
     date: "2024-09-05",
     tags: ["hydrology", "search", "spatial"],
     stack: ["PostGIS", "React", "TanStack Query"],
-    link: "https://github.com/",
+    link: null,
     lng: -0.1276,
     lat: 51.5072,
   },
@@ -81,7 +83,7 @@ export const sampleFeatures = [
       "JWT",
       "Hugging Face",
     ],
-    link: "https://github.com/",
+    link: null,
     lng: 36.8219,
     lat: -1.2921,
   },
@@ -89,7 +91,7 @@ export const sampleFeatures = [
   {
     id: "p-portfolio",
     type: "project",
-    domain: "Software Engineering",
+    domain: "Geospatial",
     title: "Atlas Portfolio",
     slug: "atlas-portfolio",
     summary:
@@ -98,7 +100,7 @@ export const sampleFeatures = [
     date: "2026-08-04",
     tags: ["portfolio", "map", "react"],
     stack: ["React", "MapLibre", "Tailwind CSS"],
-    link: "https://github.com/",
+    link: null,
     lng: 36.8219,
     lat: -1.2921,
   },
@@ -115,7 +117,7 @@ export const sampleFeatures = [
     date: "2026-07-15",
     tags: ["automation", "rss", "email"],
     stack: ["Python", "n8n", "SMTP"],
-    link: "https://github.com/",
+    link: null,
     lng: 36.8219,
     lat: -1.2921,
   },
@@ -243,7 +245,7 @@ export const sampleFeatures = [
     lat: 35.6895,
   },
 ];
-// Fetch all features or filter by type
+export const sampleFeatures = catalog.filter((item) => !item.draft);
 const fetchFeatures = async (type) => {
   await new Promise((resolve) => setTimeout(resolve, 500)); // simulate API delay
 
