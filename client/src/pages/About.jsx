@@ -1,7 +1,6 @@
 import { ArrowRight, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { profile } from "../lib/portfolio";
-import portrait from "../assets/portrait-placeholder.webp";
 import Toolkit from "../components/Toolkit";
 
 export default function About() {
@@ -21,7 +20,7 @@ export default function About() {
             {profile.cv && <a className="more" href={profile.cv} download>Download CV <Download size={18} /></a>}
           </div>
         </div>
-        <div className="about-photo"><img src={portrait} alt="" /></div>
+        <img className="about-photo" src={import.meta.env.BASE_URL + "marvin.jpg"} alt={profile.name} width="288" height="288" />
       </section>
       <Toolkit />
     </>

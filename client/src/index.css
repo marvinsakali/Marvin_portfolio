@@ -215,8 +215,7 @@ nav a:is([aria-current], :hover)::after {
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
-.hero::before,
-.about-photo::before {
+.hero::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -233,7 +232,7 @@ nav a:is([aria-current], :hover)::after {
     #000 68%
   );
 }
-[data-theme="dark"] :is(.hero, .about-photo)::before {
+[data-theme="dark"] .hero::before {
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
   opacity: 0.32;
