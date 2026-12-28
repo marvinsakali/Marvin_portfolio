@@ -38,6 +38,20 @@ const studies = {
     demo: "/work",
     source: "https://github.com/marvinsakali/Marvin_portfolio",
   },
+  "eduscholar": {
+    image: city,
+    category: "Education platform",
+    challenge: "Students often have to search across disconnected resources to find learning materials and scholarship opportunities. The goal was to make that discovery flow easier to navigate.",
+    approach: "I built a focused web experience in React and connected it to a Node.js and Express backend for structured content and account-ready workflows.",
+    output: "EduScholar gives students a single place to discover academic resources and scholarship opportunities, with a responsive interface that works across screen sizes.",
+  },
+  "project-management": {
+    image: servers,
+    category: "Productivity application",
+    challenge: "Project work becomes difficult to coordinate when tasks, ownership and progress are scattered across different tools.",
+    approach: "I designed a clear workspace around the core project loop: create work, assign responsibility, track status and keep delivery moving.",
+    output: "The project management application turns a project into an actionable view of tasks and progress, giving teams a shared place to plan and follow through.",
+  },
   "ai-resume-builder": {
     image: resume,
     category: "Full-stack application",

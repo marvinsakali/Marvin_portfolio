@@ -25,6 +25,9 @@ export default function ProjectPage() {
             <Link className="more" to={project.demo || "/work?focus=" + slug}>
               {project.demo ? "Open the Atlas" : "Show on Atlas"} <ArrowUpRight size={18} />
             </Link>
+            {project.link && <a className="more" href={project.link} target="_blank" rel="noreferrer">
+              Live project <ArrowUpRight size={18} />
+            </a>}
             {project.source && <a className="more" href={project.source}>Source code <ArrowUpRight size={18} /></a>}
           </div>
         </div>

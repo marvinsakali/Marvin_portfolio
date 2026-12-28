@@ -106,6 +106,40 @@ const catalog = [
   },
 
   {
+    id: "p-eduscholar",
+    type: "project",
+    domain: "Software Engineering",
+    title: "EduScholar",
+    slug: "eduscholar",
+    summary:
+      "Education platform that brings student learning resources, scholarship opportunities and academic support into one accessible experience.",
+    body_path: null,
+    date: "2026-08-06",
+    tags: ["education", "scholarships", "web app"],
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    link: "https://uscholars-client.onrender.com",
+    lng: 36.8219,
+    lat: -1.2921,
+  },
+
+  {
+    id: "p-project-management",
+    type: "project",
+    domain: "Software Engineering",
+    title: "Project Management",
+    slug: "project-management",
+    summary:
+      "Project management workspace for organizing tasks, tracking progress and keeping team delivery visible from planning through completion.",
+    body_path: null,
+    date: "2026-08-05",
+    tags: ["productivity", "tasks", "collaboration"],
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    link: null,
+    lng: 36.8219,
+    lat: -1.2921,
+  },
+
+  {
     id: "p-news",
     type: "project",
     domain: "Software Engineering",
