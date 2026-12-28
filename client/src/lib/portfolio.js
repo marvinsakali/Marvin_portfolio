@@ -40,10 +40,10 @@ const studies = {
   },
   "eduscholar": {
     image: city,
-    category: "Education platform",
-    challenge: "Students often have to search across disconnected resources to find learning materials and scholarship opportunities. The goal was to make that discovery flow easier to navigate.",
+    category: "Scholarship finder platform",
+    challenge: "Students often have to search across disconnected resources to find scholarship opportunities. The goal was to make that discovery flow easier to navigate.",
     approach: "I built a focused web experience in React and connected it to a Node.js and Express backend for structured content and account-ready workflows.",
-    output: "EduScholar gives students a single place to discover academic resources and scholarship opportunities, with a responsive interface that works across screen sizes.",
+    output: "EduScholar gives students a single place to discover scholarship opportunities, with a responsive interface that works across screen sizes.",
   },
   "project-management": {
     image: servers,
